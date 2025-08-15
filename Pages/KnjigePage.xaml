@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:Knjiznica_MAUI.Components"
+             xmlns:models="clr-namespace:Knjiznica_MAUI.Models"
+             x:Class="Knjiznica_MAUI.Pages.KnjigePage"
+             x:Name="KnjigePageView"
+             Title="{Binding Title}">
+
+    <!-- AbsoluteLayout postavitev -->
+    <AbsoluteLayout>
+
+        <!-- Glavni vsebinski del -->
+        <StackLayout AbsoluteLayout.LayoutBounds="0,0,1,1" 
+                    AbsoluteLayout.LayoutFlags="All">
+
+            <!-- Header z iskanjem -->
+            <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                   Padding="15"
+                   CornerRadius="0"
+                   HasShadow="True">
+
+                <Grid RowDefinitions="Auto,Auto,Auto">
+
+                    <!-- Naslov strani -->
+                    <Label Grid.Row="0"
+                           Text="📖 Upravljanje knjig"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,10" />
+
+                    <!-- Iskanje -->
+                    <SearchBar Grid.Row="1"
+                              Text="{Binding SearchText}"
+                              Placeholder="Išči po naslovu, avtorju, kategoriji ali ISBN..."
+                              BackgroundColor="White"
+                              TextColor="Black"
+                              PlaceholderColor="Gray"
+                              Margin="0,0,0,10" />
+
+                    <!-- Dodaj gumb -->
+                    <Button Grid.Row="2"
+                            Text="➕ Dodaj novo knjigo"
+                            Command="{Binding AddKnjigaCommand}"
+                            BackgroundColor="Green"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="10"
+                            Padding="15,12"
+                            HorizontalOptions="Center" />
+
+                </Grid>
+            </Frame>
+
+            <!-- Sortiranje - Horizontal ScrollView -->
+            <ScrollView Orientation="Horizontal"
+                       BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                       HeightRequest="60">
+
+                <StackLayout Orientation="Horizontal" 
+                           Padding="15"
+                           Spacing="10"
+                           VerticalOptions="Center">
+
+                    <Label Text="Sortiraj po:"
+                           VerticalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Bold" />
+
+                    <Button Text="📚 Naslov"
+                            Command="{Binding SortCommand}"
+                            CommandParameter="Naslov"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            BorderColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            BorderWidth="1"
+                            CornerRadius="5"
+                            FontSize="12"
+                            Padding="10,6" />
+
+                    <Button Text="👤 Avtor"
+                            Command="{Binding SortCommand}"
+                            CommandParameter="Avtor"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            BorderColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            BorderWidth="1"
+                            CornerRadius="5"
+                            FontSize="12"
+                            Padding="10,6" />
+
+                    <Button Text="📁 Kategorija"
+                            Command="{Binding SortCommand}"
+                            CommandParameter="Kategorija"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            BorderColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            BorderWidth="1"
+                            CornerRadius="5"
+                            FontSize="12"
+                            Padding="10,6" />
+
+                    <Button Text="📅 Datum"
+                            Command="{Binding SortCommand}"
+                            CommandParameter="DatumIzdaje"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            BorderColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            BorderWidth="1"
+                            CornerRadius="5"
+                            FontSize="12"
+                            Padding="10,6" />
+
+                    <Button Text="🔄 Osveži"
+                            Command="{Binding RefreshCommand}"
+                            BackgroundColor="Orange"
+                            TextColor="White"
+                            CornerRadius="5"
+                            FontSize="12"
+                            Padding="12,6" />
+
+                </StackLayout>
+            </ScrollView>
+
+            <!-- Seznam knjig -->
+            <CollectionView ItemsSource="{Binding FilteredKnjige}"
+                           SelectionMode="None"
+                           VerticalOptions="FillAndExpand"
+                           BackgroundColor="Transparent"
+                           Margin="10,0">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Knjiga">
+                        <components:EntityCard 
+                            Title="{Binding Naslov}"
+                            Subtitle="{Binding AvtorIme}"
+                            Description="{Binding KategorijaIme, StringFormat='Kategorija: {0}'}"
+                            AdditionalInfo="{Binding FormatiranDatumIzdaje, StringFormat='Izdano: {0} | ISBN: {1}', SecondStringFormat='{0}'}"
+                            EntityData="{Binding}"
+                            EditCommand="{Binding Source={x:Reference KnjigePageView}, Path=BindingContext.EditKnjigaCommand}"
+                            DeleteCommand="{Binding Source={x:Reference KnjigePageView}, Path=BindingContext.DeleteKnjigaCommand}"
+                            CardBackgroundColor="{AppThemeBinding Light=LightCoral, Dark=DarkRed}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <ContentView>
+                        <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand">
+                            <Label Text="📚"
+                                   FontSize="50"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Ni najdenih knjig"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Dodajte novo knjigo ali spremenite iskalne pogoje"
+                                   FontSize="14"
+                                   TextColor="Gray"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center" />
+                        </StackLayout>
+                    </ContentView>
+                </CollectionView.EmptyView>
+
+            </CollectionView>
+
+        </StackLayout>
+
+        <!-- Modal za dodajanje/urejanje -->
+        <Grid AbsoluteLayout.LayoutBounds="0,0,1,1" 
+              AbsoluteLayout.LayoutFlags="All"
+              BackgroundColor="#90000000"
+              IsVisible="{Binding IsAddingOrEditing}">
+
+            <ScrollView VerticalOptions="Center" 
+                       HorizontalOptions="Center"
+                       Margin="20">
+
+                <Frame Padding="25"
+                       BackgroundColor="{AppThemeBinding Light=White, Dark=Black}"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       WidthRequest="380">
+
+                    <StackLayout Spacing="20">
+
+                        <!-- Naslov modala -->
+                        <StackLayout>
+                            <Label Text="{Binding SelectedKnjiga.Id, StringFormat='{0}', TargetNullValue='Nova knjiga'}"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}" />
+
+                            <BoxView HeightRequest="3"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                                    CornerRadius="2"
+                                    Margin="0,5,0,0" />
+                        </StackLayout>
+
+                        <!-- Polja za vnos -->
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" 
+                              RowSpacing="15">
+
+                            <!-- Naslov -->
+                            <StackLayout Grid.Row="0">
+                                <Label Text="📚 Naslov knjige *" 
+                                       FontAttributes="Bold" 
+                                       FontSize="16" />
+                                <Entry Text="{Binding SelectedKnjiga.Naslov}"
+                                       Placeholder="Vnesite naslov knjige"
+                                       BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                       FontSize="16"
+                                       HeightRequest="45" />
+                            </StackLayout>
+
+                            <!-- ISBN -->
+                            <StackLayout Grid.Row="1">
+                                <Label Text="📋 ISBN *" 
+                                       FontAttributes="Bold" 
+                                       FontSize="16" />
+                                <Entry Text="{Binding SelectedKnjiga.ISBN}"
+                                       Placeholder="978-XXX-XX-XXXX"
+                                       BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                       FontSize="16"
+                                       HeightRequest="45" />
+                            </StackLayout>
+
+                            <!-- Avtor -->
+                            <StackLayout Grid.Row="2">
+                                <Label Text="👤 Avtor *" 
+                                       FontAttributes="Bold" 
+                                       FontSize="16" />
+                                <Picker ItemsSource="{Binding Avtorji}"
+                                       ItemDisplayBinding="{Binding PolnoIme}"
+                                       SelectedItem="{Binding SelectedAvtor}"
+                                       Title="Izberi avtorja"
+                                       BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                       FontSize="16"
+                                       HeightRequest="45" />
+                            </StackLayout>
+
+                            <!-- Kategorija -->
+                            <StackLayout Grid.Row="3">
+                                <Label Text="📁 Kategorija *" 
+                                       FontAttributes="Bold" 
+                                       FontSize="16" />
+                                <Picker ItemsSource="{Binding Kategorije}"
+                                       ItemDisplayBinding="{Binding Ime}"
+                                       SelectedItem="{Binding SelectedKategorija}"
+                                       Title="Izberi kategorijo"
+                                       BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                       FontSize="16"
+                                       HeightRequest="45" />
+                            </StackLayout>
+
+                            <!-- Datum izdaje -->
+                            <StackLayout Grid.Row="4">
+                                <Label Text="📅 Datum izdaje *" 
+                                       FontAttributes="Bold" 
+                                       FontSize="16" />
+                                <DatePicker Date="{Binding SelectedKnjiga.DatumIzdaje}"
+                                           Format="dd.MM.yyyy"
+                                           BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                           TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                           FontSize="16"
+                                           HeightRequest="45" />
+                            </StackLayout>
+
+                            <!-- Gumbi -->
+                            <Grid Grid.Row="5" 
+                                  ColumnDefinitions="*,*" 
+                                  ColumnSpacing="15" 
+                                  Margin="0,10,0,0">
+
+                                <Button Grid.Column="0"
+                                        Text="❌ Prekliči"
+                                        Command="{Binding CancelCommand}"
+                                        BackgroundColor="Gray"
+                                        TextColor="White"
+                                        CornerRadius="10"
+                                        FontSize="16"
+                                        HeightRequest="50" />
+
+                                <Button Grid.Column="1"
+                                        Text="💾 Shrani"
+                                        Command="{Binding SaveKnjigaCommand}"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                                        TextColor="White"
+                                        CornerRadius="10"
+                                        FontSize="16"
+                                        HeightRequest="50" />
+
+                            </Grid>
+
+                        </Grid>
+
+                    </StackLayout>
+                </Frame>
+            </ScrollView>
+        </Grid>
+
+        <!-- Loading overlay -->
+        <components:LoadingOverlay AbsoluteLayout.LayoutBounds="0,0,1,1" 
+                                  AbsoluteLayout.LayoutFlags="All"
+                                  IsVisible="{Binding IsBusy}"
+                                  LoadingText="Obdelavam knjige..." />
+
+    </AbsoluteLayout>
+
+</ContentPage>

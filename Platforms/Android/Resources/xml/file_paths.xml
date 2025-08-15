@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Internal storage -->
+  <files-path name="internal_files" path="." />
+
+  <!-- Internal cache -->
+  <cache-path name="internal_cache" path="." />
+
+  <!-- External storage -->
+  <external-path name="external" path="." />
+
+  <!-- External cache -->
+  <external-cache-path name="external_cache" path="." />
+
+  <!-- Downloads folder -->
+  <external-files-path name="downloads" path="Download/" />
+
+  <!-- Documents folder -->
+  <external-files-path name="documents" path="Documents/" />
+
+  <!-- Pictures folder -->
+  <external-files-path name="pictures" path="Pictures/" />
+
+  <!-- Exports folder for data exports -->
+  <external-files-path name="exports" path="KnjiznicaExports/" />
+
+  <!-- Temporary files -->
+  <files-path name="temp" path="temp/" />
+
+  <!-- Crash reports -->
+  <files-path name="crash_reports" path="crash_reports/" />
+
+  <!-- Logs -->
+  <files-path name="logs" path="logs/" />
+</paths>

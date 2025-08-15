@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Glavne barve aplikacije -->
+    <Color x:Key="Primary">#512BD4</Color>
+    <Color x:Key="PrimaryDark">#2B0B98</Color>
+    <Color x:Key="PrimaryLight">#8F5FFF</Color>
+
+    <Color x:Key="Secondary">#DFD8F7</Color>
+    <Color x:Key="SecondaryDark">#9A84D1</Color>
+    <Color x:Key="SecondaryLight">#F3EFFF</Color>
+
+    <Color x:Key="Tertiary">#2196F3</Color>
+    <Color x:Key="TertiaryDark">#0D47A1</Color>
+    <Color x:Key="TertiaryLight">#64B5F6</Color>
+
+    <!-- Knjižnične barve -->
+    <Color x:Key="LibraryBlue">#1E3A8A</Color>
+    <Color x:Key="LibraryGreen">#059669</Color>
+    <Color x:Key="LibraryOrange">#EA580C</Color>
+    <Color x:Key="LibraryRed">#DC2626</Color>
+    <Color x:Key="LibraryPurple">#7C3AED</Color>
+
+    <!-- Funkcionalne barve -->
+    <Color x:Key="Success">#10B981</Color>
+    <Color x:Key="Warning">#F59E0B</Color>
+    <Color x:Key="Error">#EF4444</Color>
+    <Color x:Key="Info">#3B82F6</Color>
+
+    <!-- Sive barve za različne namene -->
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="Gray50">#FAFAF9</Color>
+    <Color x:Key="Gray100">#F5F5F4</Color>
+    <Color x:Key="Gray200">#E7E5E4</Color>
+    <Color x:Key="Gray300">#D6D3D1</Color>
+    <Color x:Key="Gray400">#A8A29E</Color>
+    <Color x:Key="Gray500">#78716C</Color>
+    <Color x:Key="Gray600">#57534E</Color>
+    <Color x:Key="Gray700">#44403C</Color>
+    <Color x:Key="Gray800">#292524</Color>
+    <Color x:Key="Gray900">#1C1917</Color>
+    <Color x:Key="Gray950">#0C0A09</Color>
+
+    <!-- Barve za različne entitete -->
+    <Color x:Key="AvtorColor">#3B82F6</Color>
+    <Color x:Key="AvtorColorLight">#DBEAFE</Color>
+    <Color x:Key="AvtorColorDark">#1E40AF</Color>
+
+    <Color x:Key="KategorijaColor">#10B981</Color>
+    <Color x:Key="KategorijaColorLight">#D1FAE5</Color>
+    <Color x:Key="KategorijaColorDark">#047857</Color>
+
+    <Color x:Key="KnjigaColor">#F59E0B</Color>
+    <Color x:Key="KnjigaColorLight">#FEF3C7</Color>
+    <Color x:Key="KnjigaColorDark">#D97706</Color>
+
+    <!-- Barve za stanja -->
+    <Color x:Key="ActiveColor">#10B981</Color>
+    <Color x:Key="InactiveColor">#6B7280</Color>
+    <Color x:Key="SelectedColor">#3B82F6</Color>
+    <Color x:Key="HoverColor">#F3F4F6</Color>
+    <Color x:Key="PressedColor">#E5E7EB</Color>
+
+    <!-- Barve za ozadja -->
+    <Color x:Key="BackgroundPrimary">White</Color>
+    <Color x:Key="BackgroundSecondary">#F9FAFB</Color>
+    <Color x:Key="BackgroundTertiary">#F3F4F6</Color>
+
+    <Color x:Key="BackgroundPrimaryDark">#111827</Color>
+    <Color x:Key="BackgroundSecondaryDark">#1F2937</Color>
+    <Color x:Key="BackgroundTertiaryDark">#374151</Color>
+
+    <!-- Barve za besedilo -->
+    <Color x:Key="TextPrimary">#111827</Color>
+    <Color x:Key="TextSecondary">#6B7280</Color>
+    <Color x:Key="TextTertiary">#9CA3AF</Color>
+    <Color x:Key="TextDisabled">#D1D5DB</Color>
+
+    <Color x:Key="TextPrimaryDark">#F9FAFB</Color>
+    <Color x:Key="TextSecondaryDark">#D1D5DB</Color>
+    <Color x:Key="TextTertiaryDark">#9CA3AF</Color>
+    <Color x:Key="TextDisabledDark">#6B7280</Color>
+
+    <!-- Barve za obrobe -->
+    <Color x:Key="BorderPrimary">#E5E7EB</Color>
+    <Color x:Key="BorderSecondary">#D1D5DB</Color>
+    <Color x:Key="BorderTertiary">#9CA3AF</Color>
+
+    <Color x:Key="BorderPrimaryDark">#374151</Color>
+    <Color x:Key="BorderSecondaryDark">#4B5563</Color>
+    <Color x:Key="BorderTertiaryDark">#6B7280</Color>
+
+    <!-- Barve za sence -->
+    <Color x:Key="ShadowLight">#00000010</Color>
+    <Color x:Key="ShadowMedium">#00000020</Color>
+    <Color x:Key="ShadowDark">#00000040</Color>
+
+    <!-- Gradientne barve -->
+    <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource Primary}" Offset="0.0" />
+        <GradientStop Color="{StaticResource PrimaryDark}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SecondaryGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource Secondary}" Offset="0.0" />
+        <GradientStop Color="{StaticResource SecondaryDark}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="TertiaryGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource Tertiary}" Offset="0.0" />
+        <GradientStop Color="{StaticResource TertiaryDark}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Barve za različne teme -->
+    <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{StaticResource Primary}" Offset="0.0" />
+        <GradientStop Color="{StaticResource LibraryBlue}" Offset="0.5" />
+        <GradientStop Color="{StaticResource Tertiary}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CardGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="White" Offset="0.0" />
+        <GradientStop Color="{StaticResource Gray50}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Posebne barve za ikone -->
+    <Color x:Key="IconPrimary">{StaticResource Gray700}</Color>
+    <Color x:Key="IconSecondary">{StaticResource Gray500}</Color>
+    <Color x:Key="IconDisabled">{StaticResource Gray300}</Color>
+
+    <Color x:Key="IconPrimaryDark">{StaticResource Gray200}</Color>
+    <Color x:Key="IconSecondaryDark">{StaticResource Gray400}</Color>
+    <Color x:Key="IconDisabledDark">{StaticResource Gray600}</Color>
+
+    <!-- Barve za posebne elementi -->
+    <Color x:Key="SearchBarBackground">White</Color>
+    <Color x:Key="SearchBarBackgroundDark">{StaticResource Gray800}</Color>
+
+    <Color x:Key="ModalOverlay">#80000000</Color>
+    <Color x:Key="LoadingOverlay">#90000000</Color>
+
+    <Color x:Key="DividerColor">{StaticResource Gray200}</Color>
+    <Color x:Key="DividerColorDark">{StaticResource Gray700}</Color>
+
+    <!-- Status barve -->
+    <Color x:Key="StatusBarColor">{StaticResource Primary}</Color>
+    <Color x:Key="StatusBarColorDark">{StaticResource PrimaryDark}</Color>
+
+    <!-- Navigation barve -->
+    <Color x:Key="NavigationBarColor">White</Color>
+    <Color x:Key="NavigationBarColorDark">{StaticResource Gray900}</Color>
+
+</ResourceDictionary>

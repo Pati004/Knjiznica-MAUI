@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Knjiznica_MAUI.Components.EntityCard"
+             x:Name="EntityCardView">
+
+    <Frame Margin="5"
+           Padding="15"
+           BackgroundColor="{Binding CardBackgroundColor, Source={x:Reference EntityCardView}}"
+           BorderColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+           CornerRadius="8"
+           HasShadow="True">
+
+        <Grid RowDefinitions="Auto,Auto,Auto,*" 
+              ColumnDefinitions="*,Auto,Auto">
+
+            <!-- Naslov -->
+            <Label Grid.Row="0" 
+                   Grid.Column="0"
+                   Text="{Binding Title, Source={x:Reference EntityCardView}}"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                   LineBreakMode="TailTruncation" />
+
+            <!-- Podnaslov -->
+            <Label Grid.Row="1" 
+                   Grid.Column="0"
+                   Text="{Binding Subtitle, Source={x:Reference EntityCardView}}"
+                   FontSize="14"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}"
+                   LineBreakMode="TailTruncation"
+                   IsVisible="{Binding HasSubtitle, Source={x:Reference EntityCardView}}" />
+
+            <!-- Opis -->
+            <Label Grid.Row="2" 
+                   Grid.Column="0"
+                   Text="{Binding Description, Source={x:Reference EntityCardView}}"
+                   FontSize="12"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"
+                   LineBreakMode="TailTruncation"
+                   MaxLines="2"
+                   IsVisible="{Binding HasDescription, Source={x:Reference EntityCardView}}" />
+
+            <!-- Dodatne informacije -->
+            <Label Grid.Row="3" 
+                   Grid.Column="0"
+                   Text="{Binding AdditionalInfo, Source={x:Reference EntityCardView}}"
+                   FontSize="11"
+                   FontAttributes="Italic"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray500}}"
+                   VerticalOptions="End"
+                   IsVisible="{Binding HasAdditionalInfo, Source={x:Reference EntityCardView}}" />
+
+            <!-- Gumb Uredi -->
+            <Button Grid.Row="0" 
+                    Grid.Column="1"
+                    Grid.RowSpan="4"
+                    Text="✏️"
+                    FontSize="16"
+                    BackgroundColor="Orange"
+                    TextColor="White"
+                    WidthRequest="50"
+                    HeightRequest="40"
+                    CornerRadius="5"
+                    Margin="5,0,5,0"
+                    Command="{Binding EditCommand, Source={x:Reference EntityCardView}}"
+                    CommandParameter="{Binding EntityData, Source={x:Reference EntityCardView}}"
+                    VerticalOptions="Center"
+                    IsVisible="{Binding ShowEditButton, Source={x:Reference EntityCardView}}" />
+
+            <!-- Gumb Izbriši -->
+            <Button Grid.Row="0" 
+                    Grid.Column="2"
+                    Grid.RowSpan="4"
+                    Text="🗑️"
+                    FontSize="16"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    WidthRequest="50"
+                    HeightRequest="40"
+                    CornerRadius="5"
+                    Command="{Binding DeleteCommand, Source={x:Reference EntityCardView}}"
+                    CommandParameter="{Binding EntityData, Source={x:Reference EntityCardView}}"
+                    VerticalOptions="Center"
+                    IsVisible="{Binding ShowDeleteButton, Source={x:Reference EntityCardView}}" />
+
+        </Grid>
+
+    </Frame>
+
+</ContentView>

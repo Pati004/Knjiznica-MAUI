@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:Knjiznica_MAUI.Components"
+             x:Class="Knjiznica_MAUI.MainPage"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header z naslovom -->
+        <Frame Grid.Row="0" 
+               BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+               Padding="20"
+               CornerRadius="0"
+               HasShadow="True">
+            <StackLayout>
+                <Label Text="📚 Knjižnica MAUI"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center" />
+                <Label Text="Upravljanje knjižničnega sistema"
+                       FontSize="16"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       Opacity="0.9" />
+            </StackLayout>
+        </Frame>
+
+        <!-- Glavni vsebinski del -->
+        <ScrollView Grid.Row="1" Padding="20">
+            <StackLayout Spacing="20">
+
+                <!-- Statistike - Grid Layout -->
+                <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+                       Padding="20"
+                       CornerRadius="10"
+                       HasShadow="True">
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*">
+
+                        <Label Grid.Row="0" Grid.ColumnSpan="3"
+                               Text="📊 Pregled statistik"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,15" />
+
+                        <!-- Avtorji -->
+                        <StackLayout Grid.Row="1" Grid.Column="0" HorizontalOptions="Center">
+                            <Label Text="👤"
+                                   FontSize="30"
+                                   HorizontalOptions="Center" />
+                            <Label Text="{Binding TotalAvtorji}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                            <Label Text="Avtorji"
+                                   FontSize="14"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+
+                        <!-- Kategorije -->
+                        <StackLayout Grid.Row="1" Grid.Column="1" HorizontalOptions="Center">
+                            <Label Text="📁"
+                                   FontSize="30"
+                                   HorizontalOptions="Center" />
+                            <Label Text="{Binding TotalKategorije}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource SecondaryDark}}" />
+                            <Label Text="Kategorije"
+                                   FontSize="14"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+
+                        <!-- Knjige -->
+                        <StackLayout Grid.Row="1" Grid.Column="2" HorizontalOptions="Center">
+                            <Label Text="📖"
+                                   FontSize="30"
+                                   HorizontalOptions="Center" />
+                            <Label Text="{Binding TotalKnjige}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}" />
+                            <Label Text="Knjige"
+                                   FontSize="14"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+
+                    </Grid>
+                </Frame>
+
+                <!-- Navigacijski gumbi - FlexLayout -->
+                <FlexLayout Direction="Row"
+                           Wrap="Wrap"
+                           JustifyContent="SpaceEvenly"
+                           AlignItems="Stretch">
+
+                    <!-- Avtorji -->
+                    <Button Text="👤 Avtorji"
+                            Command="{Binding NavigateToAvtorjiCommand}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="10"
+                            Padding="20,15"
+                            Margin="5"
+                            FlexLayout.Basis="45%"
+                            HeightRequest="80">
+                        <Button.Shadow>
+                            <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.3" />
+                        </Button.Shadow>
+                    </Button>
+
+                    <!-- Kategorije -->
+                    <Button Text="📁 Kategorije"
+                            Command="{Binding NavigateToKategorijeCommand}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource SecondaryDark}}"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="10"
+                            Padding="20,15"
+                            Margin="5"
+                            FlexLayout.Basis="45%"
+                            HeightRequest="80">
+                        <Button.Shadow>
+                            <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.3" />
+                        </Button.Shadow>
+                    </Button>
+
+                    <!-- Knjige -->
+                    <Button Text="📖 Knjige"
+                            Command="{Binding NavigateToKnjigeCommand}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource Tertiary}, Dark={StaticResource TertiaryDark}}"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="10"
+                            Padding="20,15"
+                            Margin="5"
+                            FlexLayout.Basis="45%"
+                            HeightRequest="80">
+                        <Button.Shadow>
+                            <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.3" />
+                        </Button.Shadow>
+                    </Button>
+
+                    <!-- Iskanje -->
+                    <Button Text="🔍 Iskanje"
+                            Command="{Binding NavigateToSearchCommand}"
+                            BackgroundColor="Orange"
+                            TextColor="White"
+                            FontSize="16"
+                            CornerRadius="10"
+                            Padding="20,15"
+                            Margin="5"
+                            FlexLayout.Basis="45%"
+                            HeightRequest="80">
+                        <Button.Shadow>
+                            <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.3" />
+                        </Button.Shadow>
+                    </Button>
+
+                </FlexLayout>
+
+                <!-- Zadnje posodobljeno -->
+                <Label Text="{Binding LastUpdateTime, StringFormat='Zadnja posodobitev: {0}'}"
+                       FontSize="12"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}"
+                       HorizontalOptions="Center"
+                       IsVisible="{Binding LastUpdateTime, Converter={StaticResource StringToBoolConverter}}" />
+
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Footer z gumbom za osvežitev -->
+        <Frame Grid.Row="2"
+               BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray800}}"
+               Padding="15"
+               CornerRadius="0"
+               HasShadow="True">
+            <Button Text="🔄 Osveži statistike"
+                    Command="{Binding RefreshStatsCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                    BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    BorderWidth="2"
+                    CornerRadius="5"
+                    FontSize="14" />
+        </Frame>
+
+        <!-- Loading overlay -->
+        <components:LoadingOverlay Grid.RowSpan="3"
+                                  IsVisible="{Binding IsBusy}"
+                                  LoadingText="Nalagam podatke..." />
+
+    </Grid>
+
+</ContentPage>

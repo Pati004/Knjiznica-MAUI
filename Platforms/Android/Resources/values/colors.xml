@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- App name -->
+  <string name="app_name">Knjižnica MAUI</string>
+  <string name="app_description">Upravljanje knjižničnega sistema</string>
+
+  <!-- Navigation -->
+  <string name="nav_home">Domov</string>
+  <string name="nav_authors">Avtorji</string>
+  <string name="nav_categories">Kategorije</string>
+  <string name="nav_books">Knjige</string>
+  <string name="nav_search">Iskanje</string>
+
+  <!-- Shortcuts -->
+  <string name="search_short_label">Iskanje</string>
+  <string name="search_long_label">Iskanje po knjižnici</string>
+  <string name="search_disabled_message">Iskanje trenutno ni na voljo</string>
+
+  <string name="add_book_short_label">Dodaj knjigo</string>
+  <string name="add_book_long_label">Dodaj novo knjigo</string>
+  <string name="add_book_disabled_message">Dodajanje knjig trenutno ni na voljo</string>
+
+  <string name="authors_short_label">Avtorji</string>
+  <string name="authors_long_label">Prebrskaj avtorje</string>
+  <string name="authors_disabled_message">Avtorji trenutno niso na voljo</string>
+
+  <string name="categories_short_label">Kategorije</string>
+  <string name="categories_long_label">Prebrskaj kategorije</string>
+  <string name="categories_disabled_message">Kategorije trenutno niso na voljo</string>
+
+  <!-- Actions -->
+  <string name="action_add">Dodaj</string>
+  <string name="action_edit">Uredi</string>
+  <string name="action_delete">Izbriši</string>
+  <string name="action_save">Shrani</string>
+  <string name="action_cancel">Prekliči</string>
+  <string name="action_search">Iskanje</string>
+  <string name="action_refresh">Osveži</string>
+  <string name="action_sort">Sortiraj</string>
+  <string name="action_filter">Filtriraj</string>
+
+  <!-- Common labels -->
+  <string name="label_name">Ime</string>
+  <string name="label_surname">Priimek</string>
+  <string name="label_email">Email</string>
+  <string name="label_birth_date">Datum rojstva</string>
+  <string name="label_biography">Biografija</string>
+  <string name="label_title">Naslov</string>
+  <string name="label_isbn">ISBN</string>
+  <string name="label_publish_date">Datum izdaje</string>
+  <string name="label_author">Avtor</string>
+  <string name="label_category">Kategorija</string>
+  <string name="label_description">Opis</string>
+
+  <!-- Placeholders -->
+  <string name="placeholder_search">Iskanje...</string>
+  <string name="placeholder_name">Vnesite ime</string>
+  <string name="placeholder_surname">Vnesite priimek</string>
+  <string name="placeholder_email">ime.priimek@email.com</string>
+  <string name="placeholder_title">Vnesite naslov knjige</string>
+  <string name="placeholder_isbn">978-XXX-XX-XXXX</string>
+  <string name="placeholder_description">Vnesite opis...</string>
+
+  <!-- Messages -->
+  <string name="message_loading">Nalagam...</string>
+  <string name="message_no_data">Ni podatkov</string>
+  <string name="message_no_results">Ni rezultatov</string>
+  <string name="message_error">Prišlo je do napake</string>
+  <string name="message_success">Uspešno</string>
+  <string name="message_network_error">Napaka pri povezavi</string>
+  <string name="message_server_error">Napaka na strežniku</string>
+
+  <!-- Confirmations -->
+  <string name="confirm_delete">Ali res želite izbrisati?</string>
+  <string name="confirm_exit">Ali res želite zapreti aplikacijo?</string>
+  <string name="confirm_discard">Ali želite zavreči spremembe?</string>
+
+  <!-- Validation -->
+  <string name="validation_required">To polje je obvezno</string>
+  <string name="validation_email_invalid">Email naslov ni veljaven</string>
+  <string name="validation_isbn_invalid">ISBN ni veljaven</string>
+  <string name="validation_date_invalid">Datum ni veljaven</string>
+  <string name="validation_too_short">Prekratko</string>
+  <string name="validation_too_long">Predolgo</string>
+
+  <!-- Statistics -->
+  <string name="stats_total_authors">Skupaj avtorjev</string>
+  <string name="stats_total_categories">Skupaj kategorij</string>
+  <string name="stats_total_books">Skupaj knjig</string>
+  <string name="stats_last_updated">Zadnja posodobitev</string>
+
+  <!-- Permissions -->
+  <string name="permission_internet_title">Dostop do interneta</string>
+  <string name="permission_internet_message">Aplikacija potrebuje dostop do interneta za pridobivanje podatkov.</string>
+  <string name="permission_storage_title">Dostop do shrambe</string>
+  <string name="permission_storage_message">Aplikacija potrebuje dostop do shrambe za izvoz podatkov.</string>
+
+  <!-- Notifications -->
+  <string name="notification_channel_name">Knjižnica obvestila</string>
+  <string name="notification_channel_description">Obvestila o posodobitvah knjižnice</string>
+
+  <!-- Empty states -->
+  <string name="empty_authors_title">Ni avtorjev</string>
+  <string name="empty_authors_message">Dodajte prvega avtorja ali spremenite iskalne pogoje</string>
+  <string name="empty_categories_title">Ni kategorij</string>
+  <string name="empty_categories_message">Dodajte prvo kategorijo ali spremenite iskalne pogoje</string>
+  <string name="empty_books_title">Ni knjig</string>
+  <string name="empty_books_message">Dodajte prvo knjigo ali spremenite iskalne pogoje</string>
+  <string name="empty_search_title">Ni rezultatov</string>
+  <string name="empty_search_message">Poskusite z drugačnim iskalnim izrazom</string>
+
+  <!-- Sort options -->
+  <string name="sort_by_name">Po imenu</string>
+  <string name="sort_by_email">Po emailu</string>
+  <string name="sort_by_date">Po datumu</string>
+  <string name="sort_by_title">Po naslovu</string>
+  <string name="sort_by_author">Po avtorju</string>
+  <string name="sort_by_category">Po kategoriji</string>
+
+  <!-- About -->
+  <string name="about_version">Verzija</string>
+  <string name="about_developer">Razvijalec</string>
+  <string name="about_description">Aplikacija za upravljanje knjižničnega sistema</string>
+  <string name="about_copyright">© 2024 Knjižnica MAUI. Vse pravice pridržane.</string>
+
+</resources>

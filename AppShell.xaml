@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:Knjiznica_MAUI"
+       xmlns:pages="clr-namespace:Knjiznica_MAUI.Pages"
+       x:Class="Knjiznica_MAUI.AppShell"
+       Title="Knjižnica MAUI"
+       FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}">
+
+    <!-- Flyout Header -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="200" 
+              BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}">
+            <StackLayout VerticalOptions="Center" 
+                        HorizontalOptions="Center"
+                        Spacing="10">
+                <Label Text="📚"
+                       FontSize="50"
+                       HorizontalOptions="Center"
+                       TextColor="White" />
+                <Label Text="Knjižnica MAUI"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="White" />
+                <Label Text="Upravljanje knjižničnega sistema"
+                       FontSize="14"
+                       HorizontalOptions="Center"
+                       TextColor="White"
+                       Opacity="0.8" />
+            </StackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Flyout Footer -->
+    <Shell.FlyoutFooter>
+        <StackLayout Padding="20" 
+                    BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray800}}">
+            <Label Text="© 2024 Knjižnica MAUI"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}" />
+            <Label Text="Verzija 1.0.0"
+                   FontSize="10"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray500}}" />
+        </StackLayout>
+    </Shell.FlyoutFooter>
+
+    <!-- Tab Bar -->
+    <TabBar>
+
+        <!-- Glavna stran -->
+        <ShellContent Title="Domov"
+                     Icon="home.png"
+                     Route="MainPage"
+                     ContentTemplate="{DataTemplate local:MainPage}" />
+
+        <!-- Avtorji -->
+        <ShellContent Title="Avtorji"
+                     Icon="person.png"
+                     Route="AvtorjiPage"
+                     ContentTemplate="{DataTemplate pages:AvtorjiPage}" />
+
+        <!-- Kategorije -->
+        <ShellContent Title="Kategorije"
+                     Icon="folder.png"
+                     Route="KategorijePage"
+                     ContentTemplate="{DataTemplate pages:KategorijePage}" />
+
+        <!-- Knjige -->
+        <ShellContent Title="Knjige"
+                     Icon="book.png"
+                     Route="KnjigePage"
+                     ContentTemplate="{DataTemplate pages:KnjigePage}" />
+
+        <!-- Iskanje -->
+        <ShellContent Title="Iskanje"
+                     Icon="search.png"
+                     Route="SearchPage"
+                     ContentTemplate="{DataTemplate pages:SearchPage}" />
+
+    </TabBar>
+
+    <!-- Flyout Items -->
+    <FlyoutItem Title="📱 Upravljanje"
+               FlyoutDisplayOptions="AsMultipleItems">
+
+        <ShellContent Title="🏠 Domov"
+                     Route="MainPage"
+                     ContentTemplate="{DataTemplate local:MainPage}" />
+
+        <ShellContent Title="👤 Avtorji"
+                     Route="AvtorjiPage"
+                     ContentTemplate="{DataTemplate pages:AvtorjiPage}" />
+
+        <ShellContent Title="📁 Kategorije"
+                     Route="KategorijePage"
+                     ContentTemplate="{DataTemplate pages:KategorijePage}" />
+
+        <ShellContent Title="📖 Knjige"
+                     Route="KnjigePage"
+                     ContentTemplate="{DataTemplate pages:KnjigePage}" />
+
+    </FlyoutItem>
+
+    <FlyoutItem Title="🔧 Orodja">
+
+        <ShellContent Title="🔍 Iskanje"
+                     Route="SearchPage"
+                     ContentTemplate="{DataTemplate pages:SearchPage}" />
+
+    </FlyoutItem>
+
+    <!-- MenuItem za nastavitve -->
+    <MenuItem Text="⚙️ Nastavitve"
+              Clicked="OnSettingsClicked" />
+
+    <!-- MenuItem za o aplikaciji -->
+    <MenuItem Text="ℹ️ O aplikaciji"
+              Clicked="OnAboutClicked" />
+
+</Shell>

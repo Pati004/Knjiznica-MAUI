@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!-- Quick search shortcut -->
+  <shortcut
+      android:shortcutId="quick_search"
+      android:enabled="true"
+      android:icon="@drawable/ic_search"
+      android:shortcutShortLabel="@string/search_short_label"
+      android:shortcutLongLabel="@string/search_long_label"
+      android:shortcutDisabledMessage="@string/search_disabled_message">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:targetPackage="com.knjiznica.maui"
+        android:targetClass="crc64e1fb321c08285b90.MainActivity">
+      <extra android:name="shortcut" android:value="search" />
+    </intent>
+    <categories android:name="android.shortcut.conversation" />
+  </shortcut>
+
+  <!-- Add new book shortcut -->
+  <shortcut
+      android:shortcutId="add_book"
+      android:enabled="true"
+      android:icon="@drawable/ic_add_book"
+      android:shortcutShortLabel="@string/add_book_short_label"
+      android:shortcutLongLabel="@string/add_book_long_label"
+      android:shortcutDisabledMessage="@string/add_book_disabled_message">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:targetPackage="com.knjiznica.maui"
+        android:targetClass="crc64e1fb321c08285b90.MainActivity">
+      <extra android:name="shortcut" android:value="add_book" />
+    </intent>
+  </shortcut>
+
+  <!-- Browse authors shortcut -->
+  <shortcut
+      android:shortcutId="browse_authors"
+      android:enabled="true"
+      android:icon="@drawable/ic_person"
+      android:shortcutShortLabel="@string/authors_short_label"
+      android:shortcutLongLabel="@string/authors_long_label"
+      android:shortcutDisabledMessage="@string/authors_disabled_message">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:targetPackage="com.knjiznica.maui"
+        android:targetClass="crc64e1fb321c08285b90.MainActivity">
+      <extra android:name="shortcut" android:value="authors" />
+    </intent>
+  </shortcut>
+
+  <!-- Browse categories shortcut -->
+  <shortcut
+      android:shortcutId="browse_categories"
+      android:enabled="true"
+      android:icon="@drawable/ic_category"
+      android:shortcutShortLabel="@string/categories_short_label"
+      android:shortcutLongLabel="@string/categories_long_label"
+      android:shortcutDisabledMessage="@string/categories_disabled_message">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:targetPackage="com.knjiznica.maui"
+        android:targetClass="crc64e1fb321c08285b90.MainActivity">
+      <extra android:name="shortcut" android:value="categories" />
+    </intent>
+  </shortcut>
+
+</shortcuts>

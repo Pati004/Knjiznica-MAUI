@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:Knjiznica_MAUI.Components"
+             xmlns:models="clr-namespace:Knjiznica_MAUI.Models"
+             x:Class="Knjiznica_MAUI.Pages.AvtorjiPage"
+             x:Name="AvtorjiPageView"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Header z iskanjem in dodajanjem -->
+        <Frame Grid.Row="0"
+               BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+               Padding="15"
+               CornerRadius="0"
+               HasShadow="True">
+
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+
+                <!-- Naslov strani -->
+                <Label Grid.Row="0" Grid.ColumnSpan="2"
+                       Text="👤 Upravljanje avtorjev"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,10" />
+
+                <!-- Iskalna vrstica -->
+                <SearchBar Grid.Row="1" Grid.Column="0"
+                          Text="{Binding SearchText}"
+                          Placeholder="Išči po imenu, priimku ali emailu..."
+                          BackgroundColor="White"
+                          TextColor="Black"
+                          PlaceholderColor="Gray"
+                          VerticalOptions="Center"
+                          Margin="0,0,10,0">
+                    <SearchBar.Behaviors>
+                        <EventToCommandBehavior EventName="TextChanged" 
+                                              Command="{Binding Source={x:Reference AvtorjiPageView}, Path=BindingContext.LoadAvtorjiCommand}" />
+                    </SearchBar.Behaviors>
+                </SearchBar>
+
+                <!-- Gumb za dodajanje -->
+                <Button Grid.Row="1" Grid.Column="1"
+                        Text="➕"
+                        Command="{Binding AddAvtorCommand}"
+                        BackgroundColor="Green"
+                        TextColor="White"
+                        FontSize="20"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        VerticalOptions="Center" />
+
+            </Grid>
+        </Frame>
+
+        <!-- Sortiranje in filtri -->
+        <Frame Grid.Row="1"
+               BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}"
+               Padding="10"
+               CornerRadius="0"
+               HasShadow="False">
+
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+
+                <Label Text="Sortiraj po:"
+                       VerticalOptions="Center"
+                       FontSize="14" />
+
+                <Button Text="{Binding SortBy, StringFormat='📝 {0}'}"
+                        Command="{Binding SortCommand}"
+                        CommandParameter="Ime"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        BorderWidth="1"
+                        CornerRadius="5"
+                        FontSize="12"
+                        Padding="10,5" />
+
+                <Button Text="📧 Email"
+                        Command="{Binding SortCommand}"
+                        CommandParameter="Email"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        BorderWidth="1"
+                        CornerRadius="5"
+                        FontSize="12"
+                        Padding="10,5" />
+
+                <Button Text="🎂 Starost"
+                        Command="{Binding SortCommand}"
+                        CommandParameter="DatumRojstva"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        BorderWidth="1"
+                        CornerRadius="5"
+                        FontSize="12"
+                        Padding="10,5" />
+
+                <Button Text="🔄"
+                        Command="{Binding RefreshCommand}"
+                        BackgroundColor="Orange"
+                        TextColor="White"
+                        CornerRadius="5"
+                        FontSize="12"
+                        Padding="10,5" />
+
+            </StackLayout>
+        </Frame>
+
+        <!-- Seznam avtorjev -->
+        <RefreshView Grid.Row="2" 
+                     Command="{Binding RefreshCommand}"
+                     IsRefreshing="{Binding IsBusy}">
+
+            <CollectionView ItemsSource="{Binding FilteredAvtorji}"
+                           SelectionMode="None"
+                           BackgroundColor="Transparent">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Avtor">
+                        <components:EntityCard 
+                            Title="{Binding PolnoIme}"
+                            Subtitle="{Binding Email}"
+                            Description="{Binding Biografija}"
+                            AdditionalInfo="{Binding FormatiranDatumRojstva, StringFormat='Rojen: {0}'}"
+                            EntityData="{Binding}"
+                            EditCommand="{Binding Source={x:Reference AvtorjiPageView}, Path=BindingContext.EditAvtorCommand}"
+                            DeleteCommand="{Binding Source={x:Reference AvtorjiPageView}, Path=BindingContext.DeleteAvtorCommand}"
+                            CardBackgroundColor="{AppThemeBinding Light=LightBlue, Dark=DarkBlue}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <ContentView>
+                        <StackLayout VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand">
+                            <Label Text="📭"
+                                   FontSize="50"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Ni najdenih avtorjev"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Dodajte novega avtorja ali spremenite iskalne pogoje"
+                                   FontSize="14"
+                                   TextColor="Gray"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center" />
+                        </StackLayout>
+                    </ContentView>
+                </CollectionView.EmptyView>
+
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Modal za dodajanje/urejanje -->
+        <Grid Grid.RowSpan="3"
+              BackgroundColor="#80000000"
+              IsVisible="{Binding IsAddingOrEditing}">
+
+            <Frame Margin="20"
+                   Padding="20"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=Black}"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   VerticalOptions="Center"
+                   MaximumWidthRequest="400">
+
+                <ScrollView>
+                    <StackLayout Spacing="15">
+
+                        <!-- Naslov modala -->
+                        <Label Text="{Binding SelectedAvtor.Id, StringFormat='{0}', TargetNullValue='Dodaj novega avtorja'}"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+
+                        <BoxView HeightRequest="2"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                                Margin="0,0,0,10" />
+
+                        <!-- Polja za vnos -->
+                        <StackLayout>
+                            <Label Text="Ime *" FontAttributes="Bold" />
+                            <Entry Text="{Binding SelectedAvtor.Ime}"
+                                   Placeholder="Vnesite ime"
+                                   BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                        </StackLayout>
+
+                        <StackLayout>
+                            <Label Text="Priimek *" FontAttributes="Bold" />
+                            <Entry Text="{Binding SelectedAvtor.Priimek}"
+                                   Placeholder="Vnesite priimek"
+                                   BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                        </StackLayout>
+
+                        <StackLayout>
+                            <Label Text="Email *" FontAttributes="Bold" />
+                            <Entry Text="{Binding SelectedAvtor.Email}"
+                                   Placeholder="ime.priimek@email.com"
+                                   Keyboard="Email"
+                                   BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                        </StackLayout>
+
+                        <StackLayout>
+                            <Label Text="Datum rojstva *" FontAttributes="Bold" />
+                            <DatePicker Date="{Binding SelectedAvtor.DatumRojstva}"
+                                       Format="dd.MM.yyyy"
+                                       BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                        </StackLayout>
+
+                        <StackLayout>
+                            <Label Text="Biografija" FontAttributes="Bold" />
+                            <Editor Text="{Binding SelectedAvtor.Biografija}"
+                                   Placeholder="Kratek opis avtorja..."
+                                   HeightRequest="100"
+                                   BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray800}}"
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                        </StackLayout>
+
+                        <!-- Gumbi -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
+
+                            <Button Grid.Column="0"
+                                    Text="❌ Prekliči"
+                                    Command="{Binding CancelCommand}"
+                                    BackgroundColor="Gray"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    HeightRequest="50" />
+
+                            <Button Grid.Column="1"
+                                    Text="💾 Shrani"
+                                    Command="{Binding SaveAvtorCommand}"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    HeightRequest="50" />
+
+                        </Grid>
+
+                    </StackLayout>
+                </ScrollView>
+            </Frame>
+        </Grid>
+
+        <!-- Loading overlay -->
+        <components:LoadingOverlay Grid.RowSpan="3"
+                                  IsVisible="{Binding IsBusy}"
+                                  LoadingText="Obdelavam..." />
+
+    </Grid>
+
+</ContentPage>
